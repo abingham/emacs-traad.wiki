@@ -17,7 +17,7 @@ In elisp that looks something like this:
 
 ```
 ;; If you're using python3
-(set-variable 'traad-server-program "traad3")
+(set-variable 'traad-environment-name "traad3")
 
 ;; Start the server
 (traad-open "~/projects/killer_app")

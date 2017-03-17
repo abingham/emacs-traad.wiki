@@ -35,49 +35,47 @@ M-x traad-install-server
 ```
 
 This will install the server into a virtual environment using
-[python-environment.el](https://github.com/tkf/emacs-python-environment). The
-value of `python-environment-directory` will determine where the virtual
-environment is created. By default it's `~/.emacs.d/.python-environments`.
+[virtualenvwrapper.el](https://github.com/porterjamesj/virtualenvwrapper.el). The
+value of `venv-location` will determine where the virtual
+environment is created. By default it's `~/.virtualenvs`.
 
 The name of the virtual environment is "traad" by default, but you can control
-this by setting `traad-environment-root`.
-
-The command used to create the virtual environment is in
-`python-environment-virtualenv` by default. You can control it by setting
-`traad-environment-virtualenv`.
+this by setting `traad-environment-name`. `traad-install-server` will create the
+virtual environment if necessary, but if the environment already exists then it
+will be reused.
 
 ## Supporting multiple versions of traad
 
 If you need to support multiple versions of traad (e.g. Python 2 and Python 3),
 you can do this by running `traad-install-server` multiple times with different
-`traad-environment-root` and `traad-environment-virtualenv` values. The
-`traad-environment-virtualenv` setting can control which version of Python is
-being used, and this in turn controls which version of Python will be supported
-by the installed `traad` server.
+value for `traad-environment-name`. Note that you may need to create these
+environments ahead of time (i.e. without relying on `traad-install-server` to
+create them) so that you can create them with the exact Python versions you
+need.
 
 Once you've got two installations of traad, you can switch between them by
-changing `traad-environment-root` and restarting the server.
+changing `traad-environment-name` and restarting the server.
 
 For example:
 
 ```
 ;; First install for Python 2
-(setq traad-environment-root "traad")
-(setq traad-environment-virtualenv '("virtualenv-2.7"))
+;; This assume that the environment "traad" exists and uses Python2
+(setq traad-environment-name "traad")
 (traad-install-server)
 
 ;; Then install for Python 3
-(setq traad-environment-root "traad3")
-(setq traad-environment-virtualenv '("virtualenv-3.4"))
+;; This assume that the environment "traad3" exists and uses Python3
+(setq traad-environment-name "traad3")
 (traad-install-server)
 
 ;; To use Python 2
-(setq traad-environment-root "traad")
+(setq traad-environment-name "traad")
 (traad-open "/some/python2/project")
 . . . do some refactorings . . .
 
 ;; To use Python 3
-(setq traad-environment-root "traad3")
+(setq traad-environment-name "traad3")
 (traad-open "/some/python3/project")
 . . . do some refactorings . . .
 ```
